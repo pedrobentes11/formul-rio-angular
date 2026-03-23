@@ -13,19 +13,24 @@ import { DatePipe as NgDatePipe } from '@angular/common';
 import { FormService } from '../../core/services/form.service';
 import type { Form } from '../../shared/models/form.model';
 import type { FormResponse } from '../../shared/models/response.model';
+import { LucideAngularModule, ArrowLeft, Download, Filter, X, Inbox } from 'lucide-angular';
 
 @Component({
   selector: 'app-results',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, NgDatePipe],
+  imports: [ReactiveFormsModule, RouterLink, NgDatePipe, LucideAngularModule],
   template: `
     <div class="layout">
       <header class="header">
         <div class="header__inner">
-          <a routerLink="/dashboard" class="btn btn--ghost">← Dashboard</a>
+          <a routerLink="/dashboard" class="btn btn--ghost">
+            <lucide-icon [img]="ArrowLeft" [size]="15" aria-hidden="true" />
+            Dashboard
+          </a>
           <span class="header__title">Respostas: {{ form()?.title }}</span>
           <button class="btn btn--outline" (click)="exportCsv()" [disabled]="!responses().length">
-            ⬇️ Exportar CSV
+            <lucide-icon [img]="Download" [size]="15" aria-hidden="true" />
+            Exportar CSV
           </button>
         </div>
       </header>
@@ -33,7 +38,10 @@ import type { FormResponse } from '../../shared/models/response.model';
       <main class="main">
         <!-- Filtros -->
         <div class="filters-card">
-          <h3 class="filters-title">Filtros</h3>
+          <h3 class="filters-title">
+            <lucide-icon [img]="Filter" [size]="15" aria-hidden="true" />
+            Filtros
+          </h3>
           <form [formGroup]="filterForm" (ngSubmit)="applyFilters()" class="filters-form">
             <div class="filter-group">
               <label for="dateFrom">De</label>
@@ -58,9 +66,11 @@ import type { FormResponse } from '../../shared/models/response.model';
             </div>
             <div class="filter-actions">
               <button type="submit" class="btn btn--primary" [disabled]="loading()">
+                <lucide-icon [img]="Filter" [size]="14" aria-hidden="true" />
                 Filtrar
               </button>
               <button type="button" class="btn btn--ghost" (click)="clearFilters()">
+                <lucide-icon [img]="X" [size]="14" aria-hidden="true" />
                 Limpar
               </button>
             </div>
@@ -83,7 +93,10 @@ import type { FormResponse } from '../../shared/models/response.model';
         @if (loading()) {
           <p class="state-msg">Carregando...</p>
         } @else if (responses().length === 0) {
-          <p class="state-msg">Nenhuma resposta encontrada.</p>
+          <div class="state-msg--empty">
+            <lucide-icon [img]="Inbox" [size]="40" aria-hidden="true" />
+            <p>Nenhuma resposta encontrada.</p>
+          </div>
         } @else {
           <div class="table-wrapper" role="region" aria-label="Tabela de respostas" tabindex="0">
             <table class="table">
@@ -120,6 +133,12 @@ export class ResultsComponent implements OnInit {
 
   private readonly fb = inject(FormBuilder);
   private readonly formService = inject(FormService);
+
+  readonly ArrowLeft = ArrowLeft;
+  readonly Download = Download;
+  readonly Filter = Filter;
+  readonly X = X;
+  readonly Inbox = Inbox;
 
   readonly form = signal<Form | null>(null);
   readonly responses = signal<FormResponse[]>([]);

@@ -2,16 +2,20 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { LucideAngularModule, ClipboardList, LogIn, Mail, Lock } from 'lucide-angular';
 
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, LucideAngularModule],
   template: `
     <div class="auth-page">
       <div class="auth-card">
         <div class="auth-header">
-          <h1>📋 FormBuilder</h1>
+          <div class="auth-logo">
+            <lucide-icon [img]="ClipboardList" [size]="24" aria-hidden="true" />
+            <span>Criador de Formulários</span>
+          </div>
           <p>Faça login para gerenciar seus formulários</p>
         </div>
 
@@ -51,6 +55,7 @@ import { AuthService } from '../../../core/services/auth.service';
           </div>
 
           <button type="submit" class="btn btn--primary btn--full" [disabled]="loading()">
+            <lucide-icon [img]="LogIn" [size]="16" aria-hidden="true" />
             {{ loading() ? 'Entrando...' : 'Entrar' }}
           </button>
         </form>
@@ -66,6 +71,11 @@ import { AuthService } from '../../../core/services/auth.service';
 export class LoginComponent {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
+
+  readonly ClipboardList = ClipboardList;
+  readonly LogIn = LogIn;
+  readonly Mail = Mail;
+  readonly Lock = Lock;
 
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);

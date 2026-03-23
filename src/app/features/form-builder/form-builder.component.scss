@@ -68,6 +68,9 @@
   top: 1.5rem;
 
   &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
     font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -222,6 +225,9 @@
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  line-height: 1;
   transition: opacity 0.2s;
 
   &:disabled {

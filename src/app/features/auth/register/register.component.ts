@@ -2,22 +2,27 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { LucideAngularModule, ClipboardList, UserPlus, CheckCircle } from 'lucide-angular';
 
 @Component({
   selector: 'app-register',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, LucideAngularModule],
   template: `
     <div class="auth-page">
       <div class="auth-card">
         <div class="auth-header">
-          <h1>📋 FormBuilder</h1>
+          <div class="auth-logo">
+            <lucide-icon [img]="ClipboardList" [size]="24" aria-hidden="true" />
+            <span>Criador de Formulários</span>
+          </div>
           <p>Crie sua conta para começar</p>
         </div>
 
         @if (success()) {
           <div class="alert alert--success" role="alert">
-            ✅ Conta criada! Verifique seu e-mail para confirmar o cadastro.
+            <lucide-icon [img]="CheckCircle" [size]="18" aria-hidden="true" />
+            Conta criada! Verifique seu e-mail para confirmar o cadastro.
           </div>
         } @else {
           <form [formGroup]="form" (ngSubmit)="onSubmit()">
@@ -71,6 +76,7 @@ import { AuthService } from '../../../core/services/auth.service';
             </div>
 
             <button type="submit" class="btn btn--primary btn--full" [disabled]="loading()">
+              <lucide-icon [img]="UserPlus" [size]="16" aria-hidden="true" />
               {{ loading() ? 'Criando conta...' : 'Criar conta' }}
             </button>
           </form>
@@ -87,6 +93,10 @@ import { AuthService } from '../../../core/services/auth.service';
 export class RegisterComponent {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
+
+  readonly ClipboardList = ClipboardList;
+  readonly UserPlus = UserPlus;
+  readonly CheckCircle = CheckCircle;
 
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);

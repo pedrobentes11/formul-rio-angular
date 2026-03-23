@@ -10,23 +10,25 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { FormService } from '../../core/services/form.service';
 import type { Form, FormField } from '../../shared/models/form.model';
+import { LucideAngularModule, AlertCircle, CheckCircle2, Send } from 'lucide-angular';
 
 @Component({
   selector: 'app-form-respond',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, LucideAngularModule],
   template: `
     <div class="respond-page">
       @if (loading()) {
         <div class="state">Carregando formulário...</div>
       } @else if (error()) {
         <div class="state state--error">
-          <h2>❌ Formulário indisponível</h2>
+          <lucide-icon [img]="AlertCircle" [size]="40" aria-hidden="true" />
+          <h2>Formulário indisponível</h2>
           <p>{{ error() }}</p>
         </div>
       } @else if (submitted()) {
         <div class="state state--success">
-          <div class="success-icon" aria-hidden="true">✅</div>
+          <lucide-icon [img]="CheckCircle2" [size]="48" aria-hidden="true" class="success-icon" />
           <h2>Resposta enviada!</h2>
           <p>Obrigado por preencher este formulário.</p>
         </div>
@@ -154,6 +156,7 @@ import type { Form, FormField } from '../../shared/models/form.model';
             }
 
             <button type="submit" class="btn btn--primary" [disabled]="submitting()">
+              <lucide-icon [img]="Send" [size]="15" aria-hidden="true" />
               {{ submitting() ? 'Enviando...' : 'Enviar respostas' }}
             </button>
           </form>
@@ -168,6 +171,10 @@ export class FormRespondComponent implements OnInit {
 
   private readonly fb = inject(FormBuilder);
   private readonly formService = inject(FormService);
+
+  readonly AlertCircle = AlertCircle;
+  readonly CheckCircle2 = CheckCircle2;
+  readonly Send = Send;
 
   readonly form = signal<Form | null>(null);
   readonly loading = signal(true);

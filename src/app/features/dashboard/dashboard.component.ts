@@ -10,19 +10,40 @@ import { DatePipe } from '@angular/common';
 import { AuthService } from '../../core/services/auth.service';
 import { FormService } from '../../core/services/form.service';
 import type { Form } from '../../shared/models/form.model';
+import {
+  LucideAngularModule,
+  ClipboardList,
+  Plus,
+  Pencil,
+  BarChart2,
+  Link2,
+  Trash2,
+  LogOut,
+  FileText,
+  User,
+} from 'lucide-angular';
 
 @Component({
   selector: 'app-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, LucideAngularModule],
   template: `
     <div class="layout">
       <header class="header">
         <div class="header__inner">
-          <span class="header__logo">📋 FormBuilder</span>
+          <div class="header__logo">
+            <lucide-icon [img]="ClipboardList" [size]="22" aria-hidden="true" />
+            <span>Criador de Formulários</span>
+          </div>
           <div class="header__actions">
-            <span class="header__user">{{ userName() }}</span>
-            <button class="btn btn--ghost" (click)="signOut()">Sair</button>
+            <span class="header__user">
+              <lucide-icon [img]="User" [size]="15" aria-hidden="true" />
+              {{ userName() }}
+            </span>
+            <button class="btn btn--ghost" (click)="signOut()">
+              <lucide-icon [img]="LogOut" [size]="15" aria-hidden="true" />
+              Sair
+            </button>
           </div>
         </div>
       </header>
@@ -30,15 +51,22 @@ import type { Form } from '../../shared/models/form.model';
       <main class="main">
         <div class="page-header">
           <h2>Meus Formulários</h2>
-          <a routerLink="/formulario/novo" class="btn btn--primary">+ Novo formulário</a>
+          <a routerLink="/formulario/novo" class="btn btn--primary">
+            <lucide-icon [img]="Plus" [size]="16" aria-hidden="true" />
+            Novo formulário
+          </a>
         </div>
 
         @if (loading()) {
           <div class="state-message">Carregando...</div>
         } @else if (forms().length === 0) {
           <div class="empty-state">
-            <p>🗒️ Você ainda não criou nenhum formulário.</p>
-            <a routerLink="/formulario/novo" class="btn btn--primary">Criar primeiro formulário</a>
+            <lucide-icon [img]="FileText" [size]="48" aria-hidden="true" class="empty-state__icon" />
+            <p>Você ainda não criou nenhum formulário.</p>
+            <a routerLink="/formulario/novo" class="btn btn--primary">
+              <lucide-icon [img]="Plus" [size]="16" aria-hidden="true" />
+              Criar primeiro formulário
+            </a>
           </div>
         } @else {
           <div class="grid">
@@ -55,20 +83,28 @@ import type { Form } from '../../shared/models/form.model';
                   </p>
                 </div>
                 <div class="card__footer">
-                  <a [routerLink]="['/formulario', form.id, 'editar']" class="btn btn--outline">Editar</a>
-                  <a [routerLink]="['/formulario', form.id, 'respostas']" class="btn btn--outline">Respostas</a>
+                  <a [routerLink]="['/formulario', form.id, 'editar']" class="btn btn--outline">
+                    <lucide-icon [img]="Pencil" [size]="14" aria-hidden="true" />
+                    Editar
+                  </a>
+                  <a [routerLink]="['/formulario', form.id, 'respostas']" class="btn btn--outline">
+                    <lucide-icon [img]="BarChart2" [size]="14" aria-hidden="true" />
+                    Respostas
+                  </a>
                   <button
                     class="btn btn--link"
                     (click)="copyLink(form.slug)"
                     [attr.aria-label]="'Copiar link do formulário ' + form.title"
                   >
-                    🔗 Copiar link
+                    <lucide-icon [img]="Link2" [size]="14" aria-hidden="true" />
+                    Copiar link
                   </button>
                   <button
                     class="btn btn--danger-ghost"
                     (click)="deleteForm(form)"
                     [attr.aria-label]="'Excluir formulário ' + form.title"
                   >
+                    <lucide-icon [img]="Trash2" [size]="14" aria-hidden="true" />
                     Excluir
                   </button>
                 </div>
@@ -88,6 +124,16 @@ import type { Form } from '../../shared/models/form.model';
 export class DashboardComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly formService = inject(FormService);
+
+  readonly ClipboardList = ClipboardList;
+  readonly Plus = Plus;
+  readonly Pencil = Pencil;
+  readonly BarChart2 = BarChart2;
+  readonly Link2 = Link2;
+  readonly Trash2 = Trash2;
+  readonly LogOut = LogOut;
+  readonly FileText = FileText;
+  readonly User = User;
 
   readonly forms = signal<Form[]>([]);
   readonly loading = signal(true);

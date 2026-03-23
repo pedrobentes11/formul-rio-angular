@@ -14,6 +14,23 @@ import { AuthService } from '../../core/services/auth.service';
 import { FormService } from '../../core/services/form.service';
 import type { FormField, FieldType } from '../../shared/models/form.model';
 import { FieldEditorComponent } from './field-editor/field-editor.component';
+import {
+  LucideAngularModule,
+  ArrowLeft,
+  Eye,
+  EyeOff,
+  Save,
+  Type,
+  AlignLeft,
+  CircleDot,
+  CheckSquare,
+  ChevronDown,
+  SlidersHorizontal,
+  Calendar,
+  Clock,
+  GripVertical,
+  PanelLeft,
+} from 'lucide-angular';
 
 function generateId(): string {
   return Math.random().toString(36).slice(2, 10);
@@ -32,18 +49,23 @@ function generateSlug(title: string): string {
 @Component({
   selector: 'app-form-builder',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, DragDropModule, FieldEditorComponent],
+  imports: [ReactiveFormsModule, RouterLink, DragDropModule, FieldEditorComponent, LucideAngularModule],
   template: `
     <div class="layout">
       <header class="header">
         <div class="header__inner">
-          <a routerLink="/dashboard" class="btn btn--ghost">← Dashboard</a>
+          <a routerLink="/dashboard" class="btn btn--ghost">
+            <lucide-icon [img]="ArrowLeft" [size]="15" aria-hidden="true" />
+            Dashboard
+          </a>
           <span class="header__title">{{ isEditing() ? 'Editar formulário' : 'Novo formulário' }}</span>
           <div class="header__actions">
             <button class="btn btn--outline" (click)="preview.set(!preview())">
-              {{ preview() ? '✏️ Editar' : '👁️ Pré-visualizar' }}
+              <lucide-icon [img]="preview() ? EyeOff : Eye" [size]="15" aria-hidden="true" />
+              {{ preview() ? 'Editar' : 'Pré-visualizar' }}
             </button>
             <button class="btn btn--primary" [disabled]="saving()" (click)="save()">
+              <lucide-icon [img]="Save" [size]="15" aria-hidden="true" />
               {{ saving() ? 'Salvando...' : 'Salvar' }}
             </button>
           </div>
@@ -57,7 +79,10 @@ function generateSlug(title: string): string {
       <div class="builder">
         <!-- Painel Esquerdo: Configurações do form -->
         <aside class="sidebar">
-          <h3 class="sidebar__title">Configurações</h3>
+          <h3 class="sidebar__title">
+            <lucide-icon [img]="PanelLeft" [size]="15" aria-hidden="true" />
+            Configurações
+          </h3>
 
           <form [formGroup]="metaForm">
             <div class="field">
@@ -94,7 +119,8 @@ function generateSlug(title: string): string {
           <div class="field-types">
             @for (type of fieldTypes; track type.value) {
               <button class="field-type-btn" (click)="addField(type.value)">
-                {{ type.icon }} {{ type.label }}
+                <lucide-icon [img]="type.icon" [size]="15" aria-hidden="true" />
+                {{ type.label }}
               </button>
             }
           </div>
@@ -104,7 +130,8 @@ function generateSlug(title: string): string {
         <section class="canvas" aria-label="Área de edição do formulário">
           @if (fields().length === 0) {
             <div class="canvas__empty">
-              <p>👈 Adicione campos usando o painel lateral</p>
+              <lucide-icon [img]="PanelLeft" [size]="32" aria-hidden="true" />
+              <p>Adicione campos usando o painel lateral</p>
             </div>
           }
 
@@ -115,7 +142,9 @@ function generateSlug(title: string): string {
           >
             @for (field of fields(); track field.id) {
               <div cdkDrag class="drag-item">
-                <span class="drag-handle" cdkDragHandle aria-hidden="true">⠿</span>
+                <span class="drag-handle" cdkDragHandle aria-hidden="true">
+                  <lucide-icon [img]="GripVertical" [size]="16" />
+                </span>
                 <app-field-editor
                   [field]="field"
                   [preview]="preview()"
@@ -139,6 +168,13 @@ export class FormBuilderComponent implements OnInit {
   private readonly formService = inject(FormService);
   private readonly router = inject(Router);
 
+  readonly ArrowLeft = ArrowLeft;
+  readonly Eye = Eye;
+  readonly EyeOff = EyeOff;
+  readonly Save = Save;
+  readonly GripVertical = GripVertical;
+  readonly PanelLeft = PanelLeft;
+
   readonly fields = signal<FormField[]>([]);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
@@ -153,15 +189,15 @@ export class FormBuilderComponent implements OnInit {
     expires_at: [null as string | null],
   });
 
-  readonly fieldTypes: { value: FieldType; label: string; icon: string }[] = [
-    { value: 'short_text', label: 'Texto curto', icon: '✏️' },
-    { value: 'long_text', label: 'Parágrafo', icon: '📝' },
-    { value: 'multiple_choice', label: 'Múltipla escolha', icon: '🔘' },
-    { value: 'checkbox', label: 'Caixas de seleção', icon: '☑️' },
-    { value: 'dropdown', label: 'Lista suspensa', icon: '📋' },
-    { value: 'linear_scale', label: 'Escala linear', icon: '📊' },
-    { value: 'date', label: 'Data', icon: '📅' },
-    { value: 'time', label: 'Hora', icon: '🕐' },
+  readonly fieldTypes: { value: FieldType; label: string; icon: unknown }[] = [
+    { value: 'short_text', label: 'Texto curto', icon: Type },
+    { value: 'long_text', label: 'Parágrafo', icon: AlignLeft },
+    { value: 'multiple_choice', label: 'Múltipla escolha', icon: CircleDot },
+    { value: 'checkbox', label: 'Caixas de seleção', icon: CheckSquare },
+    { value: 'dropdown', label: 'Lista suspensa', icon: ChevronDown },
+    { value: 'linear_scale', label: 'Escala linear', icon: SlidersHorizontal },
+    { value: 'date', label: 'Data', icon: Calendar },
+    { value: 'time', label: 'Hora', icon: Clock },
   ];
 
   async ngOnInit(): Promise<void> {
