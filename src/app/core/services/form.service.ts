@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { supabase } from '../supabase.client';
 import type { Form, FormCreate, FormUpdate } from '../../shared/models/form.model';
 import type { FormResponse, FormResponseCreate } from '../../shared/models/response.model';
+import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class FormService {
+  private readonly auth = inject(AuthService);
   // ─── Criador ────────────────────────────────────────────────────────────────
 
   async getMyForms(ownerId: string): Promise<Form[]> {
@@ -27,10 +29,12 @@ export class FormService {
     return data as Form;
   }
 
-  async createForm(form: FormCreate): Promise<Form> {
+  async createForm(form: Omit<FormCreate, 'owner_id'>): Promise<Form> {
+    const owner_id = this.auth.user()?.id;
+    if (!owner_id) throw new Error('Usuário não autenticado');
     const { data, error } = await supabase
       .from('forms')
-      .insert(form)
+      .insert({ ...form, owner_id })
       .select()
       .single();
     if (error) throw error;

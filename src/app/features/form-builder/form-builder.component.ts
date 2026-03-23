@@ -16,6 +16,7 @@ import type { FormField, FieldType } from '../../shared/models/form.model';
 import { FieldEditorComponent } from './field-editor/field-editor.component';
 import {
   LucideAngularModule,
+  LucideIconData,
   ArrowLeft,
   Eye,
   EyeOff,
@@ -189,7 +190,7 @@ export class FormBuilderComponent implements OnInit {
     expires_at: [null as string | null],
   });
 
-  readonly fieldTypes: { value: FieldType; label: string; icon: unknown }[] = [
+  readonly fieldTypes: { value: FieldType; label: string; icon: LucideIconData }[] = [
     { value: 'short_text', label: 'Texto curto', icon: Type },
     { value: 'long_text', label: 'Parágrafo', icon: AlignLeft },
     { value: 'multiple_choice', label: 'Múltipla escolha', icon: CircleDot },
@@ -256,7 +257,6 @@ export class FormBuilderComponent implements OnInit {
     }
     this.saving.set(true);
     this.error.set(null);
-    const user = this.auth.user()!;
     const { title, description, is_active, response_limit, expires_at } = this.metaForm.getRawValue();
 
     try {
@@ -283,7 +283,14 @@ export class FormBuilderComponent implements OnInit {
       }
       await this.router.navigate(['/dashboard']);
     } catch (err: unknown) {
-      this.error.set(err instanceof Error ? err.message : 'Erro ao salvar');
+      console.error('Erro ao salvar formulário:', err);
+      if (err instanceof Error) {
+        this.error.set(err.message);
+      } else if (typeof err === 'object' && err !== null && 'message' in err) {
+        this.error.set((err as { message: string }).message);
+      } else {
+        this.error.set('Erro desconhecido ao salvar. Verifique o console.');
+      }
     } finally {
       this.saving.set(false);
     }

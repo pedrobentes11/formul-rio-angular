@@ -36,5 +36,5 @@ export interface Form {
   updated_at: string;
 }
 
-export type FormCreate = Omit<Form, 'id' | 'owner_id' | 'created_at' | 'updated_at'>;
+export type FormCreate = Omit<Form, 'id' | 'created_at' | 'updated_at'>;
 export type FormUpdate = Partial<FormCreate>;
